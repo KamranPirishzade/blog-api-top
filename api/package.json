@@ -7,7 +7,8 @@
     "dev": "node --env-file-if-exists=.env --watch src/app.ts",
     "build": "tsc",
     "start": "node dist/app.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "seed": "node --env-file-if-exists=.env src/db/seed.ts"
   },
   "keywords": [],
   "author": "",
