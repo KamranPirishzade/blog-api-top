@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { validationResult, matchedData, body } from "express-validator";
 import userQuery from "../db/userQuery.ts";
-import { isUniqueValidationError } from "../utils.ts";
+import { isPrismaError } from "../utils.ts";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
@@ -46,7 +46,7 @@ async function postSignup(req: Request, res: Response) {
     });
     res.status(201).json(user);
   } catch (error) {
-    if (isUniqueValidationError(error)) {
+    if (isPrismaError(error, "P2002")) {
       return res.status(409).json({ error: "Email already exists" });
     }
     throw error;

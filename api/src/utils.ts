@@ -2,10 +2,9 @@ import { Prisma } from "./generated/prisma/client.ts";
 
 const MAX_POSTGRES_INTEGER = 2147483647;
 
-function isUniqueValidationError(error: any): boolean {
+function isPrismaError(error: any, code: string): boolean {
   return (
-    error instanceof Prisma.PrismaClientKnownRequestError &&
-    error.code === "P2002"
+    error instanceof Prisma.PrismaClientKnownRequestError && error.code === code
   );
 }
 
@@ -15,4 +14,4 @@ function parseId(value: unknown): number | undefined {
   return id > 0 && id <= MAX_POSTGRES_INTEGER ? id : undefined;
 }
 
-export { isUniqueValidationError, parseId };
+export { isPrismaError, parseId };

@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import articleQuery from "../db/articleQuery.ts";
 import commentQuery from "../db/commentQuery.ts";
 import { matchedData, body } from "express-validator";
+import { isPrismaError } from "../utils.ts";
 
 const articleValidation = [
   body("title").trim().isLength({ min: 1 }).withMessage("Title is required"),
@@ -69,19 +70,25 @@ async function putArticle(req: Request, res: Response) {
   if (!article.publishedAt && published) {
     publishedAt = new Date();
   }
+  try {
+    const updatedArticle = await articleQuery.updateArticleWithId({
+      id: res.locals.id,
+      title,
+      content,
+      published,
+      publishedAt,
+    });
 
-  const updatedArticle = await articleQuery.updateArticleWithId({
-    id: res.locals.id,
-    title,
-    content,
-    published,
-    publishedAt,
-  });
-
-  res.json({
-    message: "Article updated successfully",
-    article: updatedArticle,
-  });
+    res.json({
+      message: "Article updated successfully",
+      article: updatedArticle,
+    });
+  } catch (error) {
+    if (isPrismaError(error, "P2025")) {
+      return res.status(404).json({ error: "Article not found" });
+    }
+    throw error;
+  }
 }
 
 async function deleteArticle(req: Request, res: Response) {
@@ -90,9 +97,17 @@ async function deleteArticle(req: Request, res: Response) {
     res.status(404).json({ error: "Article not found" });
     return;
   }
-  const deletedArticle = await articleQuery.deleteArticleWithId(res.locals.id);
-
-  res.json({ message: "Article deleted successfully", deletedArticle });
+  try {
+    const deletedArticle = await articleQuery.deleteArticleWithId(
+      res.locals.id,
+    );
+    res.json({ message: "Article deleted successfully", deletedArticle });
+  } catch (error) {
+    if (isPrismaError(error, "P2025")) {
+      return res.status(404).json({ error: "Article not found" });
+    }
+    throw error;
+  }
 }
 
 export default {
