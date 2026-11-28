@@ -3,6 +3,7 @@ import { validationResult, matchedData, body } from "express-validator";
 import userQuery from "../db/userQuery.ts";
 import { isUniqueValidationError } from "../utils.ts";
 import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
 const signupValidation = [
   body("name")
@@ -22,17 +23,19 @@ const signupValidation = [
     .withMessage("Password must be at least 6 characters long"),
 ];
 
-async function postSignup(req: Request, res: Response) {
-  const errors = validationResult(req);
-  if (!errors.isEmpty()) {
-    return res.status(400).json({
-      errors: errors.array().map((error) => ({
-        msg: error.msg,
-        fieldName: error.type === "field" ? error.path : undefined,
-      })),
-    });
-  }
+const loginValidation = [
+  body("email")
+    .toLowerCase()
+    .trim()
+    .notEmpty()
+    .withMessage("Email is required")
+    .bail()
+    .isEmail()
+    .withMessage("Invalid email address"),
+  body("password").notEmpty().withMessage("Password is required"),
+];
 
+async function postSignup(req: Request, res: Response) {
   const { name, email, password } = matchedData(req);
   const hashedPassword = await bcrypt.hash(password, 10);
   try {
@@ -50,7 +53,31 @@ async function postSignup(req: Request, res: Response) {
   }
 }
 
+async function postLogin(req: Request, res: Response) {
+  const { email, password } = matchedData(req);
+  const user = await userQuery.getUserByEmail(email);
+  if (!user) {
+    return res.status(401).json({ error: "Invalid email or password" });
+  }
+
+  const { hashedPassword } = user;
+  const isMatched = await bcrypt.compare(password, hashedPassword);
+
+  if (!isMatched) {
+    return res.status(401).json({ error: "Invalid email or password" });
+  }
+
+  const token = jwt.sign(
+    { sub: String(user.id), role: user.role },
+    process.env.JWT_SECRET as string,
+    { expiresIn: "1d" },
+  );
+  res.json({ message: "Login successful", token });
+}
+
 export default {
+  postLogin,
   postSignup,
   signupValidation,
+  loginValidation,
 };

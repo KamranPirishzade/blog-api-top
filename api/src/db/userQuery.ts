@@ -27,7 +27,22 @@ async function createUser({
   return user;
 }
 
+async function getUserByEmail(email: string) {
+  const user = await prisma.user.findUnique({
+    where: { email },
+    select: {
+      hashedPassword: true,
+      id: true,
+      email: true,
+      name: true,
+      role: true,
+    },
+  });
+
+  return user;
+}
+
 export default {
   createUser,
+  getUserByEmail,
 };
-

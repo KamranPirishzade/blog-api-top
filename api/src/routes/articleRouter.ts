@@ -1,10 +1,41 @@
 import { Router } from "express";
 import articleController from "../controllers/articleController.ts";
+import { requireAdmin, requireAuth } from "../middleware/auth.ts";
+import { validateRequest, validateRequestId } from "../middleware/validate.ts";
 
 const articleRouter = Router();
 
 articleRouter.get("/", articleController.getArticles);
-articleRouter.get("/:id", articleController.getArticleById);
-articleRouter.get("/:id/comments", articleController.getCommentsByArticleId);
+articleRouter.get("/:id", validateRequestId, articleController.getArticleById);
+articleRouter.get(
+  "/:id/comments",
+  validateRequestId,
+  articleController.getCommentsByArticleId,
+);
+
+articleRouter.post(
+  "/",
+  requireAuth,
+  requireAdmin,
+  articleController.articleValidation,
+  validateRequest,
+  articleController.postArticle,
+);
+articleRouter.put(
+  "/:id",
+  requireAuth,
+  requireAdmin,
+  validateRequestId,
+  articleController.articleValidation,
+  validateRequest,
+  articleController.putArticle,
+);
+articleRouter.delete(
+  "/:id",
+  requireAuth,
+  requireAdmin,
+  validateRequestId,
+  articleController.deleteArticle,
+);
 
 export default articleRouter;
