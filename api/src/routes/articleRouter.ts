@@ -2,6 +2,7 @@ import { Router } from "express";
 import articleController from "../controllers/articleController.ts";
 import { requireAdmin, requireAuth } from "../middleware/auth.ts";
 import { validateRequest, validateRequestId } from "../middleware/validate.ts";
+import commentController from "../controllers/commentController.ts";
 
 const articleRouter = Router();
 
@@ -36,6 +37,14 @@ articleRouter.delete(
   requireAdmin,
   validateRequestId,
   articleController.deleteArticle,
+);
+articleRouter.post(
+  "/:id/comments",
+  requireAuth,
+  validateRequestId,
+  commentController.commentValidation,
+  validateRequest,
+  commentController.postComment,
 );
 
 export default articleRouter;

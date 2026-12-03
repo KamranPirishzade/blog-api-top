@@ -2,6 +2,7 @@ import express from "express";
 import type { Request, Response, NextFunction } from "express";
 import articleRouter from "./routes/articleRouter.ts";
 import authRouter from "./routes/authRouter.ts";
+import commentRouter from "./routes/commentRouter.ts";
 
 if (!process.env.DATABASE_URL) {
   throw new Error("DATABASE_URL is not defined in the environment variables.");
@@ -17,6 +18,7 @@ app.use(express.json());
 
 app.use("/auth", authRouter);
 app.use("/articles", articleRouter);
+app.use("/comments", commentRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: "Not found" });
