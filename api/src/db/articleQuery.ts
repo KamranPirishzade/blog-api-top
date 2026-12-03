@@ -80,6 +80,16 @@ async function getAnyArticleById(id: number) {
   });
 }
 
+async function getAllArticles() {
+  return await prisma.article.findMany({
+    orderBy: {
+      publishedAt: { sort: "desc", nulls: "first" },
+      createdAt: "desc",
+    },
+    include: { author: { select: { id: true, name: true } } },
+  });
+}
+
 export default {
   getArticles,
   getArticleById,
@@ -87,4 +97,5 @@ export default {
   updateArticleWithId,
   deleteArticleWithId,
   getAnyArticleById,
+  getAllArticles,
 };

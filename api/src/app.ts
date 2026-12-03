@@ -3,6 +3,7 @@ import type { Request, Response, NextFunction } from "express";
 import articleRouter from "./routes/articleRouter.ts";
 import authRouter from "./routes/authRouter.ts";
 import commentRouter from "./routes/commentRouter.ts";
+import cors from "cors";
 
 if (!process.env.DATABASE_URL) {
   throw new Error("DATABASE_URL is not defined in the environment variables.");
@@ -13,6 +14,13 @@ if (!process.env.JWT_SECRET) {
 }
 
 const app = express();
+
+app.use(
+  cors({
+    origin: process.env.CORS_ORIGINS?.split(",") || [],
+    credentials: true,
+  }),
+);
 
 app.use(express.json());
 

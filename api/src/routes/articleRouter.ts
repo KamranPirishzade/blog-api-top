@@ -7,6 +7,12 @@ import commentController from "../controllers/commentController.ts";
 const articleRouter = Router();
 
 articleRouter.get("/", articleController.getArticles);
+articleRouter.get(
+  "/admin",
+  requireAuth,
+  requireAdmin,
+  articleController.getAllArticles,
+);
 articleRouter.get("/:id", validateRequestId, articleController.getArticleById);
 articleRouter.get(
   "/:id/comments",

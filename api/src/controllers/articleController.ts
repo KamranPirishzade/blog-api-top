@@ -110,6 +110,11 @@ async function deleteArticle(req: Request, res: Response) {
   }
 }
 
+async function getAllArticles(req: Request, res: Response) {
+  const articles = await articleQuery.getAllArticles();
+  res.json(articles);
+}
+
 export default {
   getArticles,
   getArticleById,
@@ -118,4 +123,5 @@ export default {
   putArticle,
   deleteArticle,
   articleValidation,
+  getAllArticles,
 };
