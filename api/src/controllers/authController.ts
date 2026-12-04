@@ -1,9 +1,10 @@
 import type { Request, Response } from "express";
-import { validationResult, matchedData, body } from "express-validator";
+import { matchedData, body } from "express-validator";
 import userQuery from "../db/userQuery.ts";
 import { isPrismaError } from "../utils.ts";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { COOKIE_OPTIONS } from "../configuration/cookie.ts";
 
 const signupValidation = [
   body("name")
@@ -60,7 +61,7 @@ async function postLogin(req: Request, res: Response) {
     return res.status(401).json({ error: "Invalid email or password" });
   }
 
-  const { hashedPassword } = user;
+  const { hashedPassword, ...userWithoutPassword } = user;
   const isMatched = await bcrypt.compare(password, hashedPassword);
 
   if (!isMatched) {
@@ -70,14 +71,35 @@ async function postLogin(req: Request, res: Response) {
   const token = jwt.sign(
     { sub: String(user.id), role: user.role },
     process.env.JWT_SECRET as string,
-    { expiresIn: "1d" },
+    { expiresIn: "7d" },
   );
-  res.json({ message: "Login successful", token });
+
+  res.cookie("accessToken", token, COOKIE_OPTIONS);
+
+  res.json({ message: "Login successful", user: userWithoutPassword });
+}
+
+function postLogout(req: Request, res: Response) {
+  res.clearCookie("accessToken", COOKIE_OPTIONS);
+  res.status(204).send();
+}
+
+async function authMe(req: Request, res: Response) {
+  if (!req.user?.sub) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+  const user = await userQuery.getUserById(req.user.sub);
+  if (!user) {
+    return res.status(404).json({ error: "User not found" });
+  }
+  res.json(user);
 }
 
 export default {
+  authMe,
   postLogin,
   postSignup,
+  postLogout,
   signupValidation,
   loginValidation,
 };

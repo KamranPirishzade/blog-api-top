@@ -42,7 +42,22 @@ async function getUserByEmail(email: string) {
   return user;
 }
 
+async function getUserById(id: number) {
+  const user = await prisma.user.findUnique({
+    where: { id },
+    select: {
+      id: true,
+      email: true,
+      name: true,
+      role: true,
+    },
+  });
+
+  return user;
+}
+
 export default {
   createUser,
   getUserByEmail,
+  getUserById,
 };

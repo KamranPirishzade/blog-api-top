@@ -2,17 +2,14 @@ import type { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 
 function requireAuth(req: Request, res: Response, next: NextFunction) {
-  const authHeader = req.headers.authorization;
-  if (!authHeader) {
-    return res.status(401).json({ error: "Authorization header is missing" });
+  const accessToken = req.cookies.accessToken;
+  if (!accessToken) {
+    return res.status(401).json({ error: "Access token is missing" });
   }
-  const [scheme, token] = authHeader.split(" ");
-  if (scheme !== "Bearer" || !token) {
-    return res.status(401).json({ error: "Invalid authorization header" });
-  }
+
   let payload;
   try {
-    payload = jwt.verify(token, process.env.JWT_SECRET as string);
+    payload = jwt.verify(accessToken, process.env.JWT_SECRET as string);
   } catch {
     return res.status(401).json({ error: "Invalid token" });
   }

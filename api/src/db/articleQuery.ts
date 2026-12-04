@@ -82,10 +82,10 @@ async function getAnyArticleById(id: number) {
 
 async function getAllArticles() {
   return await prisma.article.findMany({
-    orderBy: {
-      publishedAt: { sort: "desc", nulls: "first" },
-      createdAt: "desc",
-    },
+    orderBy: [
+      { publishedAt: { sort: "desc", nulls: "first" } },
+      { createdAt: "desc" },
+    ],
     include: { author: { select: { id: true, name: true } } },
   });
 }

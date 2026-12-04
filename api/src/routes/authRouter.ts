@@ -2,6 +2,7 @@ import { Router } from "express";
 import authController from "../controllers/authController.ts";
 import { validateRequest } from "../middleware/validate.ts";
 import { rateLimit } from "express-rate-limit";
+import { requireAuth } from "../middleware/auth.ts";
 
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -27,5 +28,8 @@ authRouter.post(
   validateRequest,
   authController.postLogin,
 );
+
+authRouter.post("/logout", authController.postLogout);
+authRouter.get("/me", requireAuth, authController.authMe);
 
 export default authRouter;

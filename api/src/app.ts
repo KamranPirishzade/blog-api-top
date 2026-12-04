@@ -6,6 +6,7 @@ import commentRouter from "./routes/commentRouter.ts";
 import cors from "cors";
 import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
+import cookieParser from "cookie-parser";
 
 if (!process.env.DATABASE_URL) {
   throw new Error("DATABASE_URL is not defined in the environment variables.");
@@ -26,6 +27,8 @@ const limiter = rateLimit({
 const app = express();
 
 app.set("trust proxy", 1);
+
+app.use(cookieParser());
 
 app.use(helmet());
 app.use(
