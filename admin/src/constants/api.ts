@@ -6,8 +6,6 @@ if (!apiUrl) {
 
 export const API_URL = apiUrl;
 
-export const REQUEST_TIMEOUT_MS = 60_000;
-
 export const API_ENDPOINTS = {
   AUTH: {
     LOGIN: "/auth/login",
