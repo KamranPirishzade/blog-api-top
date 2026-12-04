@@ -1,1 +1,50 @@
 @import "tailwindcss";
+
+@theme {
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+
+  --color-parchment-50: #fbf7ee;
+  --color-parchment-100: #f5eedc;
+  --color-parchment-200: #ece1c6;
+  --color-parchment-300: #dccbaa;
+  --color-parchment-400: #c4ae86;
+
+  --color-ink-400: #9a8b78;
+  --color-ink-500: #7a6a58;
+  --color-ink-700: #4a3b2e;
+  --color-ink-900: #2a2019;
+  --color-ink-950: #1b140f;
+
+  --color-gold-100: #f6ead0;
+  --color-gold-300: #e3c88f;
+  --color-gold-500: #c9973f;
+  --color-gold-600: #b07f2c;
+  --color-gold-700: #8a6220;
+  --color-gold-800: #6b4b18;
+
+  --color-crimson-100: #f4e1dc;
+  --color-crimson-500: #a8372a;
+  --color-crimson-600: #8e2b20;
+  --color-crimson-700: #742219;
+
+  --color-moss-100: #e5ead9;
+  --color-moss-600: #4e6a35;
+  --color-moss-700: #3d5429;
+
+  --color-woad-100: #e0e6ee;
+  --color-woad-600: #34507a;
+  --color-woad-700: #283f61;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-parchment-50);
+    color: var(--color-ink-900);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+  }
+}
