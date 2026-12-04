@@ -1,15 +1,8 @@
-import { UiShowcase } from "@/pages/UiShowcase.tsx";
+import { RouterProvider } from "react-router/dom";
+import { router } from "@/router.tsx";
 
 function App() {
-  if (import.meta.env.DEV && window.location.pathname === "/ui") {
-    return <UiShowcase />;
-  }
-
-  return (
-    <>
-      <h1 className="text-3xl font-bold">Welcome to the Admin</h1>
-    </>
-  );
+  return <RouterProvider router={router} />;
 }
 
 export default App;

@@ -1,9 +1,8 @@
+import { RouterProvider } from "react-router/dom";
+import { router } from "@/router.tsx";
+
 function App() {
-  return (
-    <>
-      <h1 className="text-3xl font-bold">Welcome to the Reader</h1>
-    </>
-  );
+  return <RouterProvider router={router} />;
 }
 
 export default App;
