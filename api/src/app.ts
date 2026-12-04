@@ -4,6 +4,8 @@ import articleRouter from "./routes/articleRouter.ts";
 import authRouter from "./routes/authRouter.ts";
 import commentRouter from "./routes/commentRouter.ts";
 import cors from "cors";
+import { rateLimit } from "express-rate-limit";
+import helmet from "helmet";
 
 if (!process.env.DATABASE_URL) {
   throw new Error("DATABASE_URL is not defined in the environment variables.");
@@ -13,7 +15,21 @@ if (!process.env.JWT_SECRET) {
   throw new Error("JWT_SECRET is not defined in the environment variables.");
 }
 
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 100,
+  message: { error: "Too many requests from this IP, please try again later." },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
 const app = express();
+
+app.set("trust proxy", 1);
+
+app.use(helmet());
+app.use(limiter);
+app.use(express.json());
 
 app.use(
   cors({
@@ -21,8 +37,6 @@ app.use(
     credentials: true,
   }),
 );
-
-app.use(express.json());
 
 app.use("/auth", authRouter);
 app.use("/articles", articleRouter);
