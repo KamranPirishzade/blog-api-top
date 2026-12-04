@@ -7,13 +7,15 @@ const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 10,
   skipSuccessfulRequests: true,
-  message: { error: "Too many login attemts, please try again later." },
+  message: { error: "Too many login attempts, please try again later." },
+  standardHeaders: true,
 });
 
 const authRouter = Router();
 
 authRouter.post(
   "/signup",
+  authLimiter,
   authController.signupValidation,
   validateRequest,
   authController.postSignup,

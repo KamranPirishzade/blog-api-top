@@ -28,15 +28,14 @@ const app = express();
 app.set("trust proxy", 1);
 
 app.use(helmet());
-app.use(limiter);
-app.use(express.json());
-
 app.use(
   cors({
     origin: process.env.CORS_ORIGINS?.split(",") || [],
     credentials: true,
   }),
 );
+app.use(limiter);
+app.use(express.json());
 
 app.use("/auth", authRouter);
 app.use("/articles", articleRouter);
