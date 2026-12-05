@@ -23,7 +23,7 @@ export function ArticleEditPage() {
     <section className="flex flex-col gap-6">
       <h1 className="text-3xl font-bold">Edit article</h1>
 
-      {article.isPending && <Spinner className="text-gold-700" label="Loading article" />}
+      {article.isPending && <Spinner className="text-mint-700" label="Loading article" />}
 
       {article.isError && <Alert variant="error">{getErrorMessage(article.error)}</Alert>}
 

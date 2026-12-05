@@ -35,33 +35,35 @@ export function LoginPage() {
   const [state, formAction, isPending] = useActionState(loginAction, {});
 
   return (
-    <section className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-6 px-6">
-      <h1 className="text-3xl font-bold">Admin login</h1>
+    <div className="flex min-h-screen sm:px-6">
+      <section className="mx-auto my-auto flex w-full max-w-md flex-col gap-6 bg-white px-6 py-10 shadow-[0_12px_40px_-16px_rgb(32_39_52/0.25)] sm:rounded-sm sm:px-10">
+        <h1 className="text-3xl font-bold">Admin login</h1>
 
-      {state.error && <Alert variant="error">{state.error}</Alert>}
+        {state.error && <Alert variant="error">{state.error}</Alert>}
 
-      <form action={formAction} noValidate className="flex flex-col gap-4">
-        <Input
-          name="email"
-          type="email"
-          label="Email"
-          autoComplete="email"
-          defaultValue={state.values?.email}
-          error={state.fieldErrors?.email?.[0]}
-          required
-        />
-        <Input
-          name="password"
-          type="password"
-          label="Password"
-          autoComplete="current-password"
-          error={state.fieldErrors?.password?.[0]}
-          required
-        />
-        <Button type="submit" fullWidth isLoading={isPending}>
-          Log in
-        </Button>
-      </form>
-    </section>
+        <form action={formAction} noValidate className="flex flex-col gap-4">
+          <Input
+            name="email"
+            type="email"
+            label="Email"
+            autoComplete="email"
+            defaultValue={state.values?.email}
+            error={state.fieldErrors?.email?.[0]}
+            required
+          />
+          <Input
+            name="password"
+            type="password"
+            label="Password"
+            autoComplete="current-password"
+            error={state.fieldErrors?.password?.[0]}
+            required
+          />
+          <Button type="submit" fullWidth isLoading={isPending}>
+            Log in
+          </Button>
+        </form>
+      </section>
+    </div>
   );
 }

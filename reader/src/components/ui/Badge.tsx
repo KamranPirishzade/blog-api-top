@@ -8,9 +8,9 @@ type BadgeProps = ComponentProps<"span"> & {
 };
 
 const variantClasses: Record<BadgeVariant, string> = {
-  neutral: "border-ink-400/40 text-ink-500",
+  neutral: "border-navy-200 text-navy-500",
   success: "border-moss-600/35 text-moss-600",
-  warning: "border-gold-500/50 text-gold-700",
+  warning: "border-amber-500/50 text-amber-700",
   danger: "border-crimson-500/35 text-crimson-500",
 };
 

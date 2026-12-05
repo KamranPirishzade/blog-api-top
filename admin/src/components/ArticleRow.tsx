@@ -28,26 +28,26 @@ export function ArticleRow({ article }: { article: Article }) {
   }
 
   return (
-    <tr className="border-b border-parchment-200 align-top">
-      <td className="py-3 pr-4">
+    <tr className="flex flex-col gap-2 border-b border-navy-100 py-4 align-top sm:table-row sm:py-0">
+      <td className="sm:py-3 sm:pr-4">
         <Link
           to={generatePath(ROUTES.ARTICLE_EDIT, { id })}
-          className="font-semibold text-ink-900 hover:text-gold-700"
+          className="font-semibold text-navy-900 hover:text-mint-700"
         >
           {article.title}
         </Link>
         {error && <p className="mt-1 text-sm text-crimson-500">{getErrorMessage(error)}</p>}
       </td>
-      <td className="py-3 pr-4">
+      <td className="sm:py-3 sm:pr-4">
         <Badge variant={article.published ? "success" : "warning"}>
           {article.published ? "Published" : "Draft"}
         </Badge>
       </td>
-      <td className="py-3 pr-4 text-sm whitespace-nowrap text-ink-500">
+      <td className="text-sm whitespace-nowrap text-navy-500 sm:py-3 sm:pr-4">
         {formatDate(article.updatedAt)}
       </td>
-      <td className="py-3">
-        <div className="flex justify-end gap-1">
+      <td className="sm:py-3">
+        <div className="-ml-3 flex gap-1 sm:ml-0 sm:justify-end">
           <Button
             variant="ghost"
             size="sm"
@@ -58,7 +58,7 @@ export function ArticleRow({ article }: { article: Article }) {
           </Button>
           <Link
             to={generatePath(ROUTES.ARTICLE_EDIT, { id })}
-            className="inline-flex h-8 items-center rounded-sm px-3 text-sm font-semibold text-ink-700 hover:bg-parchment-100"
+            className="inline-flex h-8 items-center rounded-sm px-3 text-sm font-semibold text-navy-700 hover:bg-mint-50"
           >
             Edit
           </Link>

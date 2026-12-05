@@ -28,7 +28,7 @@ export function Alert({
     <div
       role={variant === "error" ? "alert" : "status"}
       className={cn(
-        "border-l-2 bg-parchment-100/60 py-3 pr-4 pl-4 text-sm text-ink-700",
+        "border-l-2 bg-navy-50 py-3 pr-4 pl-4 text-sm text-navy-700",
         styles.rule,
         className,
       )}

@@ -22,15 +22,15 @@ export function Checkbox({
         id={checkboxId}
         type="checkbox"
         aria-describedby={description ? `${checkboxId}-description` : undefined}
-        className="mt-0.5 size-4 rounded border-parchment-400 accent-gold-500 disabled:cursor-not-allowed"
+        className="mt-0.5 size-4 rounded border-navy-200 accent-mint-700 disabled:cursor-not-allowed"
         {...props}
       />
       <div className="flex flex-col">
-        <label htmlFor={checkboxId} className="text-sm font-medium text-ink-900">
+        <label htmlFor={checkboxId} className="text-sm font-medium text-navy-900">
           {label}
         </label>
         {description && (
-          <p id={`${checkboxId}-description`} className="text-sm text-ink-500">
+          <p id={`${checkboxId}-description`} className="text-sm text-navy-500">
             {description}
           </p>
         )}

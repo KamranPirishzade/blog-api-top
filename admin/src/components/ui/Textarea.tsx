@@ -40,12 +40,12 @@ export function Textarea({
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(textareaId, error, hint)}
         className={cn(
-          "w-full rounded-sm border bg-white/70 px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400",
+          "w-full rounded-sm border bg-white px-3 py-2 text-sm text-navy-900 placeholder:text-navy-400",
           "transition-[border-color,box-shadow] duration-200 ease-out motion-reduce:transition-none",
-          "focus:outline-none focus:ring-1 disabled:cursor-not-allowed disabled:bg-parchment-100",
+          "focus:outline-none focus:ring-1 disabled:cursor-not-allowed disabled:bg-navy-50",
           error
             ? "border-crimson-500 focus:ring-crimson-500"
-            : "border-parchment-400 focus:border-gold-500 focus:ring-gold-500",
+            : "border-navy-200 focus:border-mint-400 focus:ring-mint-400",
           className,
         )}
         {...props}

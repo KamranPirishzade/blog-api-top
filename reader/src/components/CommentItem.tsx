@@ -1,5 +1,7 @@
 import { useActionState, useState } from "react";
 import { z } from "zod";
+import { Avatar } from "@/components/Avatar.tsx";
+import { CommentMenu } from "@/components/CommentMenu.tsx";
 import { Alert, Button, Textarea } from "@/components/ui";
 import { useDeleteComment } from "@/hooks/useDeleteComment.ts";
 import { useMe } from "@/hooks/useMe.ts";
@@ -7,7 +9,9 @@ import { useUpdateComment } from "@/hooks/useUpdateComment.ts";
 import { COMMENT_MAX_LENGTH, commentSchema } from "@/schemas/comment.ts";
 import type { Comment } from "@/types/article.ts";
 import type { FormState } from "@/types/form.ts";
+import { cn } from "@/utils/cn.ts";
 import { formatDate } from "@/utils/formatDate.ts";
+import { formatRelativeTime } from "@/utils/formatRelativeTime.ts";
 import { getErrorMessage } from "@/utils/getErrorMessage.ts";
 
 type EditState = FormState<"content">;
@@ -54,15 +58,28 @@ export function CommentItem({ articleId, comment }: CommentItemProps) {
   }
 
   return (
-    <li className="border-l-2 border-parchment-300 pl-4">
-      <p className="text-sm text-ink-500">
-        <span className="font-semibold text-ink-900">{comment.author.name}</span> ·{" "}
-        {formatDate(comment.createdAt)}
-        {wasEdited && " · edited"}
-      </p>
+    <li
+      className={cn(
+        "rounded-md border border-navy-100 bg-white p-4 shadow-[0_4px_16px_-8px_rgb(32_39_52/0.15)] sm:p-5",
+        deleteComment.isPending && "opacity-50",
+      )}
+    >
+      <div className="flex items-center gap-3">
+        <Avatar name={comment.author.name} />
+        <p className="min-w-0 flex-1 text-sm text-navy-500">
+          <span className="font-semibold text-navy-900">{comment.author.name}</span> added a comment{" "}
+          <time dateTime={comment.createdAt} title={formatDate(comment.createdAt)}>
+            {formatRelativeTime(comment.createdAt)}
+          </time>
+          {wasEdited && " · edited"}
+        </p>
+        {canManage && !isEditing && (
+          <CommentMenu onEdit={() => setIsEditing(true)} onDelete={handleDelete} />
+        )}
+      </div>
 
       {isEditing ? (
-        <form action={formAction} noValidate className="mt-2 flex flex-col gap-2">
+        <form action={formAction} noValidate className="mt-3 flex flex-col gap-2">
           {state.error && <Alert variant="error">{state.error}</Alert>}
           <Textarea
             name="content"
@@ -82,30 +99,15 @@ export function CommentItem({ articleId, comment }: CommentItemProps) {
           </div>
         </form>
       ) : (
-        <p className="mt-1 whitespace-pre-line text-ink-900">{comment.content}</p>
+        <p className="mt-3 rounded-sm bg-navy-50 px-4 py-3 whitespace-pre-line text-navy-900">
+          {comment.content}
+        </p>
       )}
 
       {deleteComment.isError && (
-        <Alert variant="error" className="mt-2">
+        <Alert variant="error" className="mt-3">
           {getErrorMessage(deleteComment.error)}
         </Alert>
-      )}
-
-      {canManage && !isEditing && (
-        <div className="mt-1 flex gap-1">
-          <Button variant="ghost" size="sm" onClick={() => setIsEditing(true)}>
-            Edit
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="text-crimson-500 hover:bg-crimson-100"
-            isLoading={deleteComment.isPending}
-            onClick={handleDelete}
-          >
-            Delete
-          </Button>
-        </div>
       )}
     </li>
   );

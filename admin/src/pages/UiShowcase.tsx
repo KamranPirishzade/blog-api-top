@@ -34,9 +34,9 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={title} className="scroll-mt-8 border-b border-parchment-200 py-10">
-      <h2 className="text-2xl font-semibold text-ink-900">{title}</h2>
-      <p className="mt-1 text-sm text-ink-500">{description}</p>
+    <section id={title} className="scroll-mt-8 border-b border-navy-100 py-10">
+      <h2 className="text-2xl font-semibold text-navy-900">{title}</h2>
+      <p className="mt-1 text-sm text-navy-500">{description}</p>
       <div className="mt-6 flex flex-col gap-8">{children}</div>
     </section>
   );
@@ -45,10 +45,10 @@ function Section({
 function Example({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-3">
-      <code className="w-fit rounded bg-parchment-100 px-2 py-1 text-xs text-ink-700">
+      <code className="w-fit rounded bg-white px-2 py-1 text-xs text-navy-700">
         {label}
       </code>
-      <div className="flex flex-wrap items-center gap-4 rounded-lg border border-dashed border-parchment-300 bg-parchment-100/40 p-6">
+      <div className="flex flex-wrap items-center gap-4 rounded-lg border border-dashed border-navy-100 bg-navy-50 p-6">
         {children}
       </div>
     </div>
@@ -101,7 +101,7 @@ function ButtonSection() {
       <Example label="fullWidth / className override">
         <div className="flex w-full flex-col gap-3">
           <Button fullWidth>Full width</Button>
-          <Button className="bg-woad-600 text-parchment-50 hover:bg-woad-700">
+          <Button className="bg-woad-600 text-white hover:bg-woad-700">
             className=&quot;bg-woad-600&quot; wins over the default
           </Button>
         </div>
@@ -222,7 +222,7 @@ function FormFieldSection() {
           <select
             id="status"
             aria-describedby="status-hint"
-            className="h-10 rounded-md border border-parchment-400 bg-white/70 px-3 text-sm"
+            className="h-10 rounded-md border border-navy-200 bg-white px-3 text-sm"
           >
             <option>All posts</option>
             <option>Published</option>
@@ -306,7 +306,7 @@ function SpinnerSection() {
         <span className="text-crimson-600">
           <Spinner size="lg" />
         </span>
-        <span className="flex items-center gap-2 text-sm text-ink-500">
+        <span className="flex items-center gap-2 text-sm text-navy-500">
           <Spinner size="sm" label="Loading posts" /> Loading posts...
         </span>
       </Example>
@@ -399,7 +399,7 @@ function CompositionSection() {
               {published ? "Published" : "Draft"}
             </Badge>
           </div>
-          <p className="whitespace-pre-wrap text-sm text-ink-500">
+          <p className="whitespace-pre-wrap text-sm text-navy-500">
             {content || "Live preview of the article appears here."}
           </p>
           <div className="mt-auto flex gap-2 pt-4">
@@ -421,7 +421,7 @@ export function UiShowcase() {
     <div className="min-h-screen">
       <div className="mx-auto flex max-w-6xl gap-10 px-6">
         <aside className="sticky top-0 hidden h-screen w-48 shrink-0 py-10 md:block">
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">
+          <p className="text-xs font-semibold uppercase tracking-wide text-navy-500">
             Components
           </p>
           <nav className="mt-3 flex flex-col gap-1">
@@ -429,7 +429,7 @@ export function UiShowcase() {
               <a
                 key={section}
                 href={`#${section}`}
-                className="rounded px-2 py-1 text-sm text-ink-700 hover:bg-parchment-100"
+                className="rounded px-2 py-1 text-sm text-navy-700 hover:bg-mint-50"
               >
                 {section}
               </a>
@@ -438,7 +438,7 @@ export function UiShowcase() {
         </aside>
         <main className="min-w-0 flex-1 py-10">
           <h1 className="text-3xl font-bold">UI Components</h1>
-          <p className="mt-2 text-ink-500">
+          <p className="mt-2 text-navy-500">
             Every component from <code>src/components/ui</code> with its props and states.
           </p>
           <ButtonSection />

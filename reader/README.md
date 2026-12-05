@@ -2,6 +2,8 @@
 
 The public side of the blog: readers browse published articles, sign up, log in and comment.
 
+**Live:** [reader-seven-nu.vercel.app](https://reader-seven-nu.vercel.app/)
+
 Part of the [Blog API monorepo](../README.md).
 
 ## Scripts

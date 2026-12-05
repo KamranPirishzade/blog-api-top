@@ -71,12 +71,12 @@ export function LoginPage() {
         </Button>
       </form>
 
-      <p className="text-sm text-ink-500">
+      <p className="text-sm text-navy-500">
         No account yet?{" "}
         <Link
           to={ROUTES.SIGNUP}
           state={{ from: redirectTo }}
-          className="font-semibold text-gold-700 underline-offset-4 hover:underline"
+          className="font-semibold text-mint-700 underline-offset-4 hover:underline"
         >
           Sign up
         </Link>

@@ -10,32 +10,32 @@ export function DashboardPage() {
 
   return (
     <section className="flex flex-col gap-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold">Articles</h1>
+      <div className="flex items-center justify-between gap-4">
+        <h1 className="text-2xl font-bold sm:text-3xl">Articles</h1>
         <Link
           to={ROUTES.ARTICLE_NEW}
-          className="inline-flex h-10 items-center rounded-sm bg-gold-700 px-4 text-sm font-semibold text-parchment-50 hover:bg-gold-800"
+          className="inline-flex h-10 items-center rounded-sm bg-mint-300 px-4 text-sm font-semibold whitespace-nowrap text-navy-900 hover:bg-mint-400"
         >
           New article
         </Link>
       </div>
 
-      {isPending && <Spinner className="text-gold-700" label="Loading articles" />}
+      {isPending && <Spinner className="text-mint-700" label="Loading articles" />}
 
       {isError && <Alert variant="error">{getErrorMessage(error)}</Alert>}
 
       {articles?.length === 0 && (
-        <p className="text-ink-500">No articles yet. Write your first one.</p>
+        <p className="text-navy-500">No articles yet. Write your first one.</p>
       )}
 
       {articles && articles.length > 0 && (
         <table className="w-full text-left">
-          <thead>
-            <tr className="border-b border-parchment-300 text-sm text-ink-500">
-              <th className="pb-2 font-medium">Title</th>
-              <th className="pb-2 font-medium">Status</th>
-              <th className="pb-2 font-medium">Updated</th>
-              <th className="pb-2 text-right font-medium">Actions</th>
+          <thead className="hidden sm:table-header-group">
+            <tr className="border-b border-navy-100 text-xs font-semibold tracking-[0.14em] text-navy-500 uppercase">
+              <th className="pb-3">Title</th>
+              <th className="pb-3">Status</th>
+              <th className="pb-3">Updated</th>
+              <th className="pb-3 text-right">Actions</th>
             </tr>
           </thead>
           <tbody>

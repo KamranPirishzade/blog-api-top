@@ -18,7 +18,7 @@ export function RouteErrorPage() {
       </Alert>
       <Link
         to={ROUTES.HOME}
-        className="font-semibold text-gold-700 underline-offset-4 hover:underline"
+        className="font-semibold text-mint-700 underline-offset-4 hover:underline"
       >
         Back to articles
       </Link>

@@ -38,11 +38,11 @@ export function MarkdownEditor({ name, label, defaultValue = "", error }: Markdo
 
       {isPreview ? (
         <>
-          <div className="min-h-80 rounded-sm border border-parchment-400 bg-white/70 p-4">
+          <div className="min-h-80 rounded-sm border border-navy-200 bg-white p-4">
             {value.trim() ? (
               <Markdown>{value}</Markdown>
             ) : (
-              <p className="text-ink-400">Nothing to preview yet.</p>
+              <p className="text-navy-400">Nothing to preview yet.</p>
             )}
           </div>
           {error && <p className="text-sm text-crimson-500">{error}</p>}

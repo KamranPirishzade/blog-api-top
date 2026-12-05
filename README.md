@@ -6,6 +6,24 @@ A full-stack blog built for [The Odin Project](https://www.theodinproject.com/le
 - **admin**: the author's dashboard. Write articles in Markdown, publish or unpublish them, and moderate comments.
 - **api**: an Express REST API that both front-ends use.
 
+## Live demo
+
+| App | URL |
+|---|---|
+| Reader | [reader-seven-nu.vercel.app](https://reader-seven-nu.vercel.app/) |
+| Admin | [admin-psi-virid-36.vercel.app](https://admin-psi-virid-36.vercel.app/login) (admin accounts only) |
+| API | [blog-api-top-ln5u.onrender.com/articles](https://blog-api-top-ln5u.onrender.com/articles) |
+
+The API runs on Render's free tier, so the first request after a period of inactivity can take up to a minute while the server wakes up.
+
+## Screenshots
+
+| Reader: articles | Reader: comments |
+|---|---|
+| ![Reader home page with the list of articles](docs/reader-home.jpg) | ![Article comments with the comment box](docs/reader-comments.jpg) |
+
+![Admin dashboard with published and draft articles](docs/admin-dashboard.jpg)
+
 ## Features
 
 - Cookie-based JWT authentication (`httpOnly` cookie), with user and admin roles

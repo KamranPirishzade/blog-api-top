@@ -23,7 +23,7 @@ export function FormField({
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
       {label && (
-        <label htmlFor={id} className="text-sm font-medium text-ink-900">
+        <label htmlFor={id} className="text-sm font-medium text-navy-900">
           {label}
           {required && <span className="ml-0.5 text-crimson-500">*</span>}
         </label>
@@ -35,7 +35,7 @@ export function FormField({
         </p>
       ) : (
         hint && (
-          <p id={`${id}-hint`} className="text-sm text-ink-500">
+          <p id={`${id}-hint`} className="text-sm text-navy-500">
             {hint}
           </p>
         )

@@ -2,6 +2,8 @@
 
 The author's dashboard: write articles in Markdown with a live preview, publish or unpublish them, and moderate comments. Only admin accounts can use it.
 
+**Live:** [admin-psi-virid-36.vercel.app](https://admin-psi-virid-36.vercel.app/login)
+
 Part of the [Blog API monorepo](../README.md).
 
 ## Scripts

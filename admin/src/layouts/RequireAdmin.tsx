@@ -10,7 +10,7 @@ export function RequireAdmin() {
 
   if (isPending) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-gold-700">
+      <div className="flex min-h-screen items-center justify-center text-mint-700">
         <Spinner size="lg" />
       </div>
     );
@@ -26,15 +26,17 @@ export function RequireAdmin() {
 
   if (user.role !== "ADMIN") {
     return (
-      <section className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-4 px-6">
-        <h1 className="text-3xl font-bold">Admins only</h1>
-        <p className="text-ink-500">
-          You are logged in as {user.email}, which is not an admin account.
-        </p>
-        <Button variant="secondary" isLoading={logout.isPending} onClick={() => logout.mutate()}>
-          Log out
-        </Button>
-      </section>
+      <div className="flex min-h-screen sm:px-6">
+        <section className="mx-auto my-auto flex w-full max-w-md flex-col gap-4 bg-white px-6 py-10 shadow-[0_12px_40px_-16px_rgb(32_39_52/0.25)] sm:rounded-sm sm:px-10">
+          <h1 className="text-3xl font-bold">Admins only</h1>
+          <p className="text-navy-500">
+            You are logged in as {user.email}, which is not an admin account.
+          </p>
+          <Button variant="secondary" isLoading={logout.isPending} onClick={() => logout.mutate()}>
+            Log out
+          </Button>
+        </section>
+      </div>
     );
   }
 

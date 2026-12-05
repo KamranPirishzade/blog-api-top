@@ -11,7 +11,9 @@ export function Markdown({ children, className }: MarkdownProps) {
   return (
     <div
       className={cn(
-        "prose prose-stone max-w-none prose-headings:font-serif prose-headings:text-ink-950 prose-a:text-gold-700",
+        "prose max-w-none prose-headings:font-serif prose-headings:text-navy-900 prose-a:text-mint-700",
+        "prose-code:font-medium prose-code:before:content-none prose-code:after:content-none prose-pre:border prose-pre:border-navy-900 prose-pre:bg-navy-900",
+        "[&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-mint-100 [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5",
         className,
       )}
     >
