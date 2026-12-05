@@ -18,3 +18,15 @@ export async function createComment(articleId: string, input: CommentInput) {
   );
   return data.comment;
 }
+
+export async function updateComment(commentId: number, input: CommentInput) {
+  const { data } = await apiClient.put<{ comment: Comment }>(
+    generatePath(API_ENDPOINTS.COMMENTS.DETAIL, { id: String(commentId) }),
+    input,
+  );
+  return data.comment;
+}
+
+export async function deleteComment(commentId: number) {
+  await apiClient.delete(generatePath(API_ENDPOINTS.COMMENTS.DETAIL, { id: String(commentId) }));
+}

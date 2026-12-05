@@ -16,6 +16,7 @@ export const API_ENDPOINTS = {
   ARTICLES: {
     LIST: "/articles",
     ADMIN_LIST: "/articles/admin",
+    ADMIN_DETAIL: "/articles/admin/:id",
     DETAIL: "/articles/:id",
     COMMENTS: "/articles/:id/comments",
   },

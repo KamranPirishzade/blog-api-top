@@ -4,6 +4,7 @@ import { ROUTES } from "@/constants/routes.ts";
 import { useArticles } from "@/hooks/useArticles.ts";
 import { formatDate } from "@/utils/formatDate.ts";
 import { getErrorMessage } from "@/utils/getErrorMessage.ts";
+import { toPlainText } from "@/utils/toPlainText.ts";
 
 export function HomePage() {
   const { data: articles, isPending, isError, error } = useArticles();
@@ -35,7 +36,7 @@ export function HomePage() {
                   {article.author.name} ·{" "}
                   {formatDate(article.publishedAt ?? article.createdAt)}
                 </p>
-                <p className="line-clamp-3 text-ink-700">{article.content}</p>
+                <p className="line-clamp-3 text-ink-700">{toPlainText(article.content)}</p>
               </Card>
             </li>
           ))}

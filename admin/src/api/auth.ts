@@ -1,7 +1,7 @@
 import axios from "axios";
 import { apiClient } from "@/api/client.ts";
 import { API_ENDPOINTS } from "@/constants/api.ts";
-import type { LoginInput, RegisterInput } from "@/schemas/auth.ts";
+import type { LoginInput } from "@/schemas/auth.ts";
 import type { User } from "@/types/user.ts";
 
 export async function getMe() {
@@ -22,11 +22,6 @@ export async function login(input: LoginInput) {
     input,
   );
   return data.user;
-}
-
-export async function register(input: RegisterInput) {
-  const { data } = await apiClient.post<User>(API_ENDPOINTS.AUTH.SIGNUP, input);
-  return data;
 }
 
 export async function logout() {
