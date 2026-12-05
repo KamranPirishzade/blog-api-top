@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router";
+import { CommentForm } from "@/components/CommentForm.tsx";
 import { Alert, Spinner } from "@/components/ui";
 import { ROUTES } from "@/constants/routes.ts";
 import { useArticle } from "@/hooks/useArticle.ts";
@@ -65,6 +66,8 @@ export function ArticlePage() {
                 ))}
               </ul>
             )}
+
+            <CommentForm articleId={id} />
           </section>
         </>
       )}

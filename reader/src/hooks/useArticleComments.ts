@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getArticleComments } from "@/api/articles.ts";
+import { getArticleComments } from "@/api/comments.ts";
 import { QUERY_KEYS } from "@/constants/queryKeys.ts";
 
 export function useArticleComments(id: string) {
