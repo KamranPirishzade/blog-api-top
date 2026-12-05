@@ -1,11 +1,17 @@
 import { NavLink, Outlet } from "react-router";
+import { Button } from "@/components/ui";
 import { DEV_NAV_LINKS, NAV_LINKS } from "@/constants/navigation.ts";
 import { ROUTES } from "@/constants/routes.ts";
+import { useLogout } from "@/hooks/useLogout.ts";
+import { useMe } from "@/hooks/useMe.ts";
 import { cn } from "@/utils/cn.ts";
 
 const links = import.meta.env.DEV ? [...NAV_LINKS, ...DEV_NAV_LINKS] : NAV_LINKS;
 
 export function RootLayout() {
+  const { data: user } = useMe();
+  const logout = useLogout();
+
   return (
     <div className="min-h-screen">
       <header className="border-b border-parchment-200">
@@ -29,6 +35,15 @@ export function RootLayout() {
                 {link.label}
               </NavLink>
             ))}
+            <span className="px-3 text-sm text-ink-500">{user?.name}</span>
+            <Button
+              variant="ghost"
+              size="sm"
+              isLoading={logout.isPending}
+              onClick={() => logout.mutate()}
+            >
+              Log out
+            </Button>
           </nav>
         </div>
       </header>

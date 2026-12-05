@@ -1,5 +1,6 @@
 import { createBrowserRouter, type RouteObject } from "react-router";
 import { ROUTES } from "@/constants/routes.ts";
+import { RequireAdmin } from "@/layouts/RequireAdmin.tsx";
 import { RootLayout } from "@/layouts/RootLayout.tsx";
 import { ArticleEditPage } from "@/pages/ArticleEditPage.tsx";
 import { ArticleNewPage } from "@/pages/ArticleNewPage.tsx";
@@ -15,14 +16,19 @@ const devRoutes: RouteObject[] = import.meta.env.DEV
 
 export const router = createBrowserRouter([
   {
-    path: ROUTES.HOME,
-    Component: RootLayout,
+    Component: RequireAdmin,
     ErrorBoundary: RouteErrorPage,
     children: [
-      { index: true, Component: DashboardPage },
-      { path: ROUTES.ARTICLE_NEW, Component: ArticleNewPage },
-      { path: ROUTES.ARTICLE_EDIT, Component: ArticleEditPage },
-      { path: ROUTES.NOT_FOUND, Component: NotFoundPage },
+      {
+        path: ROUTES.HOME,
+        Component: RootLayout,
+        children: [
+          { index: true, Component: DashboardPage },
+          { path: ROUTES.ARTICLE_NEW, Component: ArticleNewPage },
+          { path: ROUTES.ARTICLE_EDIT, Component: ArticleEditPage },
+          { path: ROUTES.NOT_FOUND, Component: NotFoundPage },
+        ],
+      },
     ],
   },
   { path: ROUTES.LOGIN, Component: LoginPage, ErrorBoundary: RouteErrorPage },

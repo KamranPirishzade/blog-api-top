@@ -1,7 +1,7 @@
 import axios from "axios";
 import { apiClient } from "@/api/client.ts";
 import { API_ENDPOINTS } from "@/constants/api.ts";
-import type { LoginInput, RegisterInput } from "@/types/auth.ts";
+import type { LoginInput, RegisterInput } from "@/schemas/auth.ts";
 import type { User } from "@/types/user.ts";
 
 export async function getMe() {
