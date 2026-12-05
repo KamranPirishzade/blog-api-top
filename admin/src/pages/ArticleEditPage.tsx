@@ -39,7 +39,7 @@ export function ArticleEditPage() {
         />
       )}
 
-      {article.data?.published && <CommentModeration articleId={id} />}
+      {article.data && <CommentModeration articleId={id} />}
     </section>
   );
 }

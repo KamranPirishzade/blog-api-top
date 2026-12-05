@@ -5,7 +5,7 @@ import type { Comment } from "@/types/article.ts";
 
 export async function getArticleComments(articleId: string) {
   const { data } = await apiClient.get<Comment[]>(
-    generatePath(API_ENDPOINTS.ARTICLES.COMMENTS, { id: articleId }),
+    generatePath(API_ENDPOINTS.ARTICLES.ADMIN_COMMENTS, { id: articleId }),
   );
   return data;
 }

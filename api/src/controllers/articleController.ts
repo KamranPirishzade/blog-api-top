@@ -126,6 +126,18 @@ async function getAnyArticleById(req: Request, res: Response) {
   res.json(article);
 }
 
+async function getAnyArticleComments(req: Request, res: Response) {
+  const article = await articleQuery.getAnyArticleById(res.locals.id);
+  if (!article) {
+    res.status(404).json({ error: "Article not found" });
+    return;
+  }
+
+  const comments = await commentQuery.getCommentsByArticleId(res.locals.id);
+
+  res.json(comments);
+}
+
 export default {
   getArticles,
   getArticleById,
@@ -136,4 +148,5 @@ export default {
   articleValidation,
   getAllArticles,
   getAnyArticleById,
+  getAnyArticleComments,
 };

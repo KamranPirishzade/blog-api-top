@@ -15,10 +15,17 @@ articleRouter.get(
 );
 articleRouter.get(
   "/admin/:id",
-  validateRequestId,
   requireAuth,
   requireAdmin,
+  validateRequestId,
   articleController.getAnyArticleById,
+);
+articleRouter.get(
+  "/admin/:id/comments",
+  requireAuth,
+  requireAdmin,
+  validateRequestId,
+  articleController.getAnyArticleComments,
 );
 articleRouter.get("/:id", validateRequestId, articleController.getArticleById);
 articleRouter.get(

@@ -90,7 +90,8 @@ async function authMe(req: Request, res: Response) {
   }
   const user = await userQuery.getUserById(req.user.sub);
   if (!user) {
-    return res.status(404).json({ error: "User not found" });
+    res.clearCookie("accessToken", COOKIE_OPTIONS);
+    return res.status(401).json({ error: "Unauthorized" });
   }
   res.json(user);
 }
