@@ -1,5 +1,6 @@
 import { useNavigate, useParams } from "react-router";
 import { ArticleForm } from "@/components/ArticleForm.tsx";
+import { CommentModeration } from "@/components/CommentModeration.tsx";
 import { Alert, Spinner } from "@/components/ui";
 import { ROUTES } from "@/constants/routes.ts";
 import { useAdminArticle } from "@/hooks/useAdminArticle.ts";
@@ -37,6 +38,8 @@ export function ArticleEditPage() {
           onSubmit={handleSubmit}
         />
       )}
+
+      {article.data?.published && <CommentModeration articleId={id} />}
     </section>
   );
 }

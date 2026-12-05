@@ -4,6 +4,11 @@ import { API_ENDPOINTS } from "@/constants/api.ts";
 import type { ArticleInput } from "@/schemas/article.ts";
 import type { Article } from "@/types/article.ts";
 
+export async function getAdminArticles() {
+  const { data } = await apiClient.get<Article[]>(API_ENDPOINTS.ARTICLES.ADMIN_LIST);
+  return data;
+}
+
 export async function getAdminArticle(id: string) {
   const { data } = await apiClient.get<Article>(
     generatePath(API_ENDPOINTS.ARTICLES.ADMIN_DETAIL, { id }),
@@ -22,4 +27,8 @@ export async function updateArticle(id: string, input: ArticleInput) {
     input,
   );
   return data.article;
+}
+
+export async function deleteArticle(id: string) {
+  await apiClient.delete(generatePath(API_ENDPOINTS.ARTICLES.DETAIL, { id }));
 }
