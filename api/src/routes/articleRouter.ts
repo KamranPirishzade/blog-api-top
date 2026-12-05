@@ -13,6 +13,13 @@ articleRouter.get(
   requireAdmin,
   articleController.getAllArticles,
 );
+articleRouter.get(
+  "/admin/:id",
+  validateRequestId,
+  requireAuth,
+  requireAdmin,
+  articleController.getAnyArticleById,
+);
 articleRouter.get("/:id", validateRequestId, articleController.getArticleById);
 articleRouter.get(
   "/:id/comments",

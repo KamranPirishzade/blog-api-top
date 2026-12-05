@@ -115,6 +115,17 @@ async function getAllArticles(req: Request, res: Response) {
   res.json(articles);
 }
 
+async function getAnyArticleById(req: Request, res: Response) {
+  const article = await articleQuery.getAnyArticleById(res.locals.id);
+
+  if (!article) {
+    res.status(404).json({ error: "Article not found" });
+    return;
+  }
+
+  res.json(article);
+}
+
 export default {
   getArticles,
   getArticleById,
@@ -124,4 +135,5 @@ export default {
   deleteArticle,
   articleValidation,
   getAllArticles,
+  getAnyArticleById,
 };
