@@ -48,6 +48,94 @@ reader/   Public blog (Vite + React)
 admin/    Admin dashboard (Vite + React)
 ```
 
+## Architecture
+
+```mermaid
+flowchart LR
+    browser(["Browser"])
+
+    subgraph vercel ["Vercel"]
+        reader["reader<br/>React app"]
+        admin["admin<br/>React app"]
+    end
+
+    subgraph render ["Render"]
+        api["Express API"]
+    end
+
+    db[("PostgreSQL<br/>on Neon")]
+
+    browser --> reader
+    browser --> admin
+    reader -- "/api/* rewrite" --> api
+    admin -- "/api/* rewrite" --> api
+    api -- "Prisma" --> db
+```
+
+Each front-end is a static React app on Vercel. The browser only talks to the front-end's own domain, and Vercel forwards every `/api/*` request to the Express API on Render. The API reads and writes PostgreSQL on Neon through Prisma.
+
+### Request pipeline
+
+Every request goes through the same global middleware, then the route's own middleware, then a controller. For example, editing a comment:
+
+```mermaid
+flowchart LR
+    request["PUT /comments/:id"]
+    global["Global middleware<br/>cookie-parser, helmet,<br/>CORS, rate limit, JSON body"]
+    auth["requireAuth<br/>verifies the JWT cookie"]
+    validate["Validation<br/>id + comment content"]
+    controller["putComment<br/>author or admin only"]
+    query["commentQuery<br/>Prisma update"]
+    response["200 JSON"]
+
+    request --> global --> auth --> validate --> controller --> query --> response
+```
+
+If a step fails, the request stops there: `401` without a valid cookie, `400` for invalid input, `403` when the user is not the author or an admin, and `404` when the comment does not exist.
+
+## Database schema
+
+```mermaid
+erDiagram
+    User ||--o{ Article : writes
+    User ||--o{ Comment : writes
+    Article ||--o{ Comment : has
+
+    User {
+        int id PK
+        string email UK
+        string name
+        string hashedPassword "bcrypt hash"
+        Role role "USER or ADMIN"
+        datetime createdAt
+    }
+
+    Article {
+        int id PK
+        string title
+        string content "Markdown"
+        boolean published "default false"
+        datetime publishedAt "set when published"
+        datetime createdAt
+        datetime updatedAt
+        int authorId FK
+    }
+
+    Comment {
+        int id PK
+        string content
+        datetime createdAt
+        datetime updatedAt
+        int articleId FK
+        int authorId FK
+    }
+```
+
+- A user can write many articles and many comments. An article can have many comments.
+- Deleting an article or a user also deletes their comments (`onDelete: Cascade`).
+- A user who still has articles cannot be deleted, because `Article.author` has no cascade rule. This keeps articles from being removed by accident.
+- Indexes match the main queries: published articles sorted by `publishedAt`, and an article's comments sorted by `createdAt`.
+
 ## Running locally
 
 You need Node.js 24 or newer and a PostgreSQL database.
@@ -101,6 +189,27 @@ The reader runs on `http://localhost:5173` and the admin on `http://localhost:51
 | `VITE_API_URL` | Base URL for API requests. Use `/api` (see below). |
 
 ## How authentication works across domains
+
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant V as Vercel (reader domain)
+    participant A as Express API (Render)
+    participant D as PostgreSQL
+
+    B->>V: POST /api/auth/login
+    V->>A: POST /auth/login
+    A->>D: find user by email
+    D-->>A: user row
+    A->>A: check password with bcrypt, sign JWT
+    A-->>B: 200 user, Set-Cookie accessToken (httpOnly)
+    Note over B: The cookie belongs to the reader domain, so it is first-party
+
+    B->>V: GET /api/auth/me (cookie sent automatically)
+    V->>A: GET /auth/me
+    A->>A: requireAuth verifies the JWT
+    A-->>B: 200 current user
+```
 
 The front-ends call `/api/...` on their own domain. In development, the Vite proxy forwards these requests to the API. In production, a rewrite in `vercel.json` forwards them to the API on Render.
 
