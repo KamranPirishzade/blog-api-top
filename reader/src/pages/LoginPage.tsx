@@ -15,6 +15,7 @@ export function LoginPage() {
   const location = useLocation();
   const login = useLogin();
   const justRegistered = location.state?.registered === true;
+  const redirectTo = typeof location.state?.from === "string" ? location.state.from : ROUTES.HOME;
 
   async function loginAction(_prevState: LoginState, formData: FormData): Promise<LoginState> {
     const values = { email: String(formData.get("email") ?? "") };
@@ -30,7 +31,7 @@ export function LoginPage() {
       return { values, error: getErrorMessage(error) };
     }
 
-    navigate(ROUTES.HOME, { replace: true });
+    navigate(redirectTo, { replace: true });
     return {};
   }
 
@@ -74,6 +75,7 @@ export function LoginPage() {
         No account yet?{" "}
         <Link
           to={ROUTES.SIGNUP}
+          state={{ from: redirectTo }}
           className="font-semibold text-gold-700 underline-offset-4 hover:underline"
         >
           Sign up

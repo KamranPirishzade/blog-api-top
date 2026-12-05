@@ -1,5 +1,5 @@
 import { useActionState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { z } from "zod";
 import { Alert, Button, Input } from "@/components/ui";
 import { ROUTES } from "@/constants/routes.ts";
@@ -12,7 +12,9 @@ type SignupState = FormState<"name" | "email" | "password">;
 
 export function SignupPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const register = useRegister();
+  const redirectTo = typeof location.state?.from === "string" ? location.state.from : ROUTES.HOME;
 
   async function signupAction(_prevState: SignupState, formData: FormData): Promise<SignupState> {
     const values = {
@@ -31,7 +33,7 @@ export function SignupPage() {
       return { values, error: getErrorMessage(error) };
     }
 
-    navigate(ROUTES.LOGIN, { state: { registered: true } });
+    navigate(ROUTES.LOGIN, { state: { registered: true, from: redirectTo } });
     return {};
   }
 
@@ -80,6 +82,7 @@ export function SignupPage() {
         Already have an account?{" "}
         <Link
           to={ROUTES.LOGIN}
+          state={{ from: redirectTo }}
           className="font-semibold text-gold-700 underline-offset-4 hover:underline"
         >
           Log in

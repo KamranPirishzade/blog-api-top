@@ -1,5 +1,5 @@
 import { useActionState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { z } from "zod";
 import { Alert, Button, Textarea } from "@/components/ui";
 import { ROUTES } from "@/constants/routes.ts";
@@ -12,6 +12,7 @@ import { getErrorMessage } from "@/utils/getErrorMessage.ts";
 type CommentState = FormState<"content">;
 
 export function CommentForm({ articleId }: { articleId: string }) {
+  const location = useLocation();
   const { data: user } = useMe();
   const createComment = useCreateComment(articleId);
 
@@ -39,6 +40,7 @@ export function CommentForm({ articleId }: { articleId: string }) {
       <p className="text-sm text-ink-500">
         <Link
           to={ROUTES.LOGIN}
+          state={{ from: location.pathname }}
           className="font-semibold text-gold-700 underline-offset-4 hover:underline"
         >
           Log in
