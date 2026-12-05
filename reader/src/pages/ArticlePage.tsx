@@ -43,6 +43,8 @@ export function ArticlePage() {
               Comments{comments.data ? ` (${comments.data.length})` : ""}
             </h2>
 
+            <CommentForm articleId={id} />
+
             {comments.isPending && <Spinner className="text-gold-700" label="Loading comments" />}
 
             {comments.isError && (
@@ -60,8 +62,6 @@ export function ArticlePage() {
                 ))}
               </ul>
             )}
-
-            <CommentForm articleId={id} />
           </section>
         </>
       )}
